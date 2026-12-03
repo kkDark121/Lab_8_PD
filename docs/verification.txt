@@ -1,0 +1,14 @@
+test_authentication (test_api.ApiTests.test_authentication) ... ok
+test_crud_all_five_resources (test_api.ApiTests.test_crud_all_five_resources) ... ok
+test_integrity (test_api.ApiTests.test_integrity) ... ok
+test_seed_filter_pagination_and_docs (test_api.ApiTests.test_seed_filter_pagination_and_docs) ... ok
+test_validation (test_api.ApiTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.661s
+
+OK
+Live HTTP: HTML, CSS, JS, login and authenticated products — PASS (Uvicorn + SQLite).
+JavaScript syntax (node --check): PASS.
+Browser E2E: NOT VERIFIED (Chromium navigation blocked by environment policy).
+PostgreSQL / Docker: NOT VERIFIED (runtime unavailable).
