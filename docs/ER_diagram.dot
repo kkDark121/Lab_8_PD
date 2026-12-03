@@ -1,0 +1,11 @@
+digraph ER {
+ graph [rankdir=LR,bgcolor="white",pad="0.16",nodesep="0.36",ranksep="0.75",fontname="DejaVu Sans",splines=polyline];
+ node [shape=plain,fontname="DejaVu Sans",fontsize=11]; edge [fontname="DejaVu Sans",fontsize=10,color="#54665d",arrowsize=.7];
+ customers [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#467260"><TR><TD BGCOLOR="#dcece3"><B>customers</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">full_name</TD></TR><TR><TD ALIGN="LEFT">email (UQ)</TD></TR></TABLE>>];
+ products [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#467260"><TR><TD BGCOLOR="#dcece3"><B>products</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">name, size (UQ pair)</TD></TR><TR><TD ALIGN="LEFT">price_uah</TD></TR><TR><TD ALIGN="LEFT">stock</TD></TR></TABLE>>];
+ orders [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#467260"><TR><TD BGCOLOR="#dcece3"><B>orders</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">FK customer_id</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR><TR><TD ALIGN="LEFT">address</TD></TR></TABLE>>];
+ items [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#467260"><TR><TD BGCOLOR="#dcece3"><B>order_items</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">FK order_id</TD></TR><TR><TD ALIGN="LEFT">FK product_id</TD></TR><TR><TD ALIGN="LEFT">quantity</TD></TR><TR><TD ALIGN="LEFT">unit_price_uah</TD></TR></TABLE>>];
+ payments [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#467260"><TR><TD BGCOLOR="#dcece3"><B>payments</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">FK order_id</TD></TR><TR><TD ALIGN="LEFT">amount_uah</TD></TR><TR><TD ALIGN="LEFT">method, status</TD></TR></TABLE>>];
+ {rank=same;customers;products} {rank=same;items;payments}
+ customers -> orders [label="1 : N"]; orders -> items [label="1 : N"]; orders -> payments [label="1 : N"]; products -> items [label="1 : N"];
+}
