@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: styleshop
+      POSTGRES_USER: styleshop
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-styleshop_demo}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U styleshop -d styleshop"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://styleshop:${DB_PASSWORD:-styleshop_demo}@db:5432/styleshop
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-StyleShopDemo123!}
+      SEED_DEMO: "1"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:
